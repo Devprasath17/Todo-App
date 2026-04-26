@@ -8,11 +8,12 @@ app.use(cors());
 app.use(express.json());
 
 const PORT = process.env.PORT || 5000;
+const supabaseUrl = process.env.SUPABASE_URL?.trim();
+const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+const anonKey = process.env.SUPABASE_KEY?.trim();
 const hasSupabaseConfig =
-  Boolean(process.env.SUPABASE_URL) &&
-  Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY);
-const supabaseKey =
-  process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY;
+  Boolean(supabaseUrl) && Boolean(serviceRoleKey || anonKey);
+const supabaseKey = serviceRoleKey || anonKey;
 
 if (!hasSupabaseConfig) {
   console.warn(
@@ -21,7 +22,7 @@ if (!hasSupabaseConfig) {
 }
 
 const supabase = hasSupabaseConfig
-  ? createClient(process.env.SUPABASE_URL, supabaseKey)
+  ? createClient(supabaseUrl, supabaseKey)
   : null;
 
 function assertSupabaseConfigured(res) {
@@ -48,56 +49,78 @@ function handleSupabaseError(res, error) {
 }
 
 app.post("/api/todos", async (req, res) => {
-  if (!assertSupabaseConfigured(res)) return;
+  try {
+    if (!assertSupabaseConfigured(res)) return;
 
-  const { title } = req.body;
-  if (!title || !title.trim()) {
-    return res.status(400).json({ message: "Title is required" });
+    const { title } = req.body || {};
+    if (!title || !String(title).trim()) {
+      return res.status(400).json({ message: "Title is required" });
+    }
+
+    const { data, error } = await supabase
+      .from("todos")
+      .insert([{ title: String(title).trim(), completed: false }])
+      .select();
+
+    if (error) return handleSupabaseError(res, error);
+    return res.json(data?.[0] || null);
+  } catch (error) {
+    console.error("POST /api/todos failed:", error);
+    return res.status(500).json({ message: "Failed to create todo." });
   }
-
-  const { data, error } = await supabase
-    .from("todos")
-    .insert([{ title: title.trim(), completed: false }])
-    .select();
-
-  if (error) return handleSupabaseError(res, error);
-  return res.json(data[0]);
 });
 
 app.get("/api/todos", async (_req, res) => {
-  if (!assertSupabaseConfigured(res)) return;
+  try {
+    if (!assertSupabaseConfigured(res)) return;
 
-  const { data, error } = await supabase
-    .from("todos")
-    .select("*")
-    .order("created_at", { ascending: false });
+    const { data, error } = await supabase
+      .from("todos")
+      .select("*")
+      .order("created_at", { ascending: false });
 
-  if (error) return handleSupabaseError(res, error);
-  return res.json(data);
+    if (error) return handleSupabaseError(res, error);
+    return res.json(data);
+  } catch (error) {
+    console.error("GET /api/todos failed:", error);
+    return res.status(500).json({ message: "Failed to fetch todos." });
+  }
 });
 
 app.put("/api/todos/:id", async (req, res) => {
-  if (!assertSupabaseConfigured(res)) return;
+  try {
+    if (!assertSupabaseConfigured(res)) return;
 
-  const { completed } = req.body;
+    const { completed } = req.body || {};
+    const { data, error } = await supabase
+      .from("todos")
+      .update({ completed: Boolean(completed) })
+      .eq("id", req.params.id)
+      .select();
 
-  const { data, error } = await supabase
-    .from("todos")
-    .update({ completed })
-    .eq("id", req.params.id)
-    .select();
-
-  if (error) return handleSupabaseError(res, error);
-  return res.json(data[0]);
+    if (error) return handleSupabaseError(res, error);
+    return res.json(data?.[0] || null);
+  } catch (error) {
+    console.error("PUT /api/todos/:id failed:", error);
+    return res.status(500).json({ message: "Failed to update todo." });
+  }
 });
 
 app.delete("/api/todos/:id", async (req, res) => {
-  if (!assertSupabaseConfigured(res)) return;
+  try {
+    if (!assertSupabaseConfigured(res)) return;
 
-  const { error } = await supabase.from("todos").delete().eq("id", req.params.id);
+    const { error } = await supabase
+      .from("todos")
+      .delete()
+      .eq("id", req.params.id);
 
-  if (error) return handleSupabaseError(res, error);
-  return res.json({ message: "Todo deleted" });
+    if (error) return handleSupabaseError(res, error);
+    return res.json({ message: "Todo deleted" });
+  } catch (error) {
+    console.error("DELETE /api/todos/:id failed:", error);
+    return res.status(500).json({ message: "Failed to delete todo." });
+  }
 });
 
 app.listen(PORT, () => {
