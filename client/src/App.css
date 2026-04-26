@@ -1,0 +1,357 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(800px 500px at 5% -10%, #2f4cff44, transparent 70%),
+    radial-gradient(700px 500px at 90% 10%, #aa55ff40, transparent 70%),
+    linear-gradient(180deg, #070916 0%, #120a1c 50%, #0c0d1e 100%);
+  min-height: 100vh;
+  color: #f3f4ff;
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 26px 18px;
+}
+
+.todo-shell {
+  width: min(430px, 100%);
+  min-height: 92vh;
+  border-radius: 30px;
+  padding: 22px 18px 28px;
+  border: 1px solid #4f3f7133;
+  background: linear-gradient(180deg, #0d1227aa, #1a1020d9);
+  box-shadow:
+    0 24px 40px #02030b80,
+    inset 0 0 0 1px #ffffff10;
+  position: relative;
+  animation: floatIn 700ms ease;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.brand {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #d9d2ff;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #f8f9ff;
+  background: linear-gradient(180deg, #6b7280, #374151);
+  font-weight: 600;
+}
+
+.hero h1 {
+  margin: 0 0 4px;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.1;
+}
+
+.hero p {
+  margin: 0 0 18px;
+  color: #c9c4df;
+  font-size: 0.95rem;
+}
+
+.add-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 8px;
+  background: linear-gradient(180deg, #ffffff10, #ffffff06);
+  border-radius: 16px;
+  border: 1px solid #ffffff14;
+  margin-bottom: 16px;
+  box-shadow: inset 0 0 16px #a855f70f;
+}
+
+.add-card input {
+  border: none;
+  background: transparent;
+  outline: none;
+  color: #f8f9ff;
+  padding: 11px;
+  font-size: 0.95rem;
+}
+
+.add-card input::placeholder {
+  color: #8d88a7;
+}
+
+.add-card button {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fefefe;
+  background: linear-gradient(135deg, #d49eff, #7f73ff);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.add-card button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 16px #8b5cf666;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.filters button {
+  border: none;
+  border-radius: 999px;
+  background: #ffffff10;
+  color: #cbc5e4;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 200ms ease;
+}
+
+.filters button.active {
+  color: #fff;
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  box-shadow: 0 8px 18px #7c3aed66;
+}
+
+.todo-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.animated .todo-item {
+  animation: cardIn 420ms ease both;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(170deg, #ffffff10, #ffffff06);
+  border: 1px solid #ffffff14;
+  border-radius: 14px;
+  padding: 12px;
+  backdrop-filter: blur(4px);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.todo-item:hover {
+  transform: translateY(-2px);
+  border-color: #a855f766;
+}
+
+.todo-done {
+  opacity: 0.75;
+}
+
+.check-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid #8f8ab2;
+  background: #ffffff1a;
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  transition: all 160ms ease;
+}
+
+.check-btn.checked {
+  background: linear-gradient(135deg, #4f7bff, #6d28d9);
+  border-color: transparent;
+  box-shadow: 0 0 0 3px #6366f133;
+}
+
+.todo-item p {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+}
+
+.todo-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #95a5ff;
+}
+
+.todo-item p.done {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.delete-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #ffffff1a;
+  background: #ffffff08;
+  color: #c6b9ff;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.delete-btn:hover {
+  background: #ef444430;
+  color: #ffd0d0;
+}
+
+.insights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.focus-card,
+.score-card {
+  background: linear-gradient(170deg, #ffffff10, #ffffff06);
+  border: 1px solid #ffffff1a;
+  border-radius: 16px;
+  padding: 14px;
+  min-height: 130px;
+}
+
+.focus-card h3,
+.score-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.focus-card p,
+.score-card p {
+  margin: 0 0 10px;
+  font-size: 0.76rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #c2bddb;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 58px;
+}
+
+.bars span {
+  flex: 1;
+  border-radius: 6px 6px 2px 2px;
+  background: #ffffff22;
+  animation: pulse 2.5s infinite;
+}
+
+.bars span:nth-child(5) {
+  background: linear-gradient(180deg, #d8b4fe, #a855f7);
+}
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: #ffffff1a;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2dd4bf, #22d3ee);
+  transition: width 350ms ease;
+}
+
+.fab {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  border: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(145deg, #8b5cf6, #3b82f6);
+  box-shadow: 0 10px 22px #4f46e580;
+  transition: transform 180ms ease;
+}
+
+.fab:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+.muted {
+  color: #b6b0d1;
+}
+
+.error-text {
+  margin: 0 0 10px;
+  color: #fecaca;
+  background: #ef444430;
+  border: 1px solid #ef44444d;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-weight: 600;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
