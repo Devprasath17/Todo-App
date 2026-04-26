@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import API from "./services/api";
 import Todo from "./components/Todo";
 
@@ -8,6 +8,7 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [activeFilter, setActiveFilter] = useState("all");
+  const taskInputRef = useRef(null);
 
   const fetchTodos = async () => {
     setLoading(true);
@@ -70,6 +71,16 @@ function App() {
     }
   };
 
+  const handleFabClick = () => {
+    if (!title.trim()) {
+      taskInputRef.current?.focus();
+      setErrorMessage("Type a task first, then tap + to add it.");
+      return;
+    }
+
+    addTodo();
+  };
+
   const completedCount = todos.filter((todo) => todo.completed).length;
   const pendingCount = todos.length - completedCount;
   const completionPercent = todos.length
@@ -99,6 +110,7 @@ function App() {
 
         <section className="add-card">
           <input
+            ref={taskInputRef}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Add a task to your card"
@@ -172,7 +184,7 @@ function App() {
           </div>
         </section>
 
-        <button className="fab" onClick={addTodo} aria-label="Add todo">
+        <button className="fab" onClick={handleFabClick} aria-label="Add todo">
           +
         </button>
       </section>
