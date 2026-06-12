@@ -14,7 +14,7 @@ function App() {
     setLoading(true);
     setErrorMessage("");
     try {
-      const res = await API.get("/");
+      const res = await API.get("/todos");
       setTodos(res.data);
     } catch (error) {
       setErrorMessage(
@@ -34,7 +34,7 @@ function App() {
     if (!title.trim()) return;
     setErrorMessage("");
     try {
-      await API.post("/", { title: title.trim() });
+      await API.post("/todos", { title: title.trim() });
       setTitle("");
       fetchTodos();
     } catch (error) {
@@ -48,7 +48,7 @@ function App() {
   const deleteTodo = async (id) => {
     setErrorMessage("");
     try {
-      await API.delete(`/${id}`);
+      await API.delete(`/todos/${id}`);
       fetchTodos();
     } catch (error) {
       setErrorMessage(
@@ -61,7 +61,7 @@ function App() {
   const toggleTodo = async (todo) => {
     setErrorMessage("");
     try {
-      await API.put(`/${todo.id}`, { completed: !todo.completed });
+      await API.put(`/todos/${todo.id}`, { completed: !todo.completed });
       fetchTodos();
     } catch (error) {
       setErrorMessage(
